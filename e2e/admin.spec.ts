@@ -12,10 +12,14 @@ test.use({ storageState: ADMIN_STORAGE_STATE });
 /** Scope all admin work to the dedicated e2e language, never the real library. */
 const ENTRIES = `/admin/dashboard/entries?lang=${E2E_LANGUAGE_CODE}`;
 
-test("the header shows the admin link to an admin", async ({ page }) => {
+test("the account menu shows the admin link to an admin", async ({ page }) => {
   await page.goto("/public");
+  // The header's nav carries destinations only; everything about the account —
+  // the address, Admin, sign out — lives behind the avatar, so the menu has to
+  // be opened before the entry exists to assert on.
+  await page.getByRole("banner").getByRole("button", { name: "Account" }).click();
   await expect(
-    page.getByRole("banner").getByRole("link", { name: "Admin" }).first(),
+    page.getByRole("menuitem", { name: "Admin" }).first(),
   ).toBeVisible();
 });
 
@@ -39,7 +43,12 @@ test.describe("admin view routing", () => {
 
   test("navigating changes the URL and the back button returns", async ({ page }) => {
     await page.goto(ENTRIES);
-    await page.getByRole("link", { name: "Puzzles" }).click();
+    // Scoped to the admin nav: the header carries "My puzzles" for a signed-in
+    // visitor, and an unscoped accessible-name match is a substring one, so
+    // both links matched as soon as the session resolved before the click.
+    await page.getByRole("navigation", { name: "Admin views" })
+      .getByRole("link", { name: "Puzzles" })
+      .click();
 
     // The working language rides along, so the linked view stays scoped.
     await expect(page).toHaveURL(
