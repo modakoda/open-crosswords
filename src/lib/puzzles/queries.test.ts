@@ -23,6 +23,8 @@ const {
   NotEnoughEntriesError,
 } = await import("@/lib/puzzles");
 
+// The pool arrives in random order. With only the first dozen words, about one
+// order in 80 left too few that cross, and the test that drew it failed.
 const WORDS = [
   ["Capital of France", "Paris"],
   ["Frozen water", "Ice"],
@@ -36,6 +38,14 @@ const WORDS = [
   ["Frozen dessert", "Sorbet"],
   ["Woodwind instrument", "Oboe"],
   ["Nocturnal hooting bird", "Owl"],
+  ["Small orange citrus fruit", "Tangerine"],
+  ["Large group of musicians", "Orchestra"],
+  ["Tool for looking at stars", "Telescope"],
+  ["Space traveller", "Astronaut"],
+  ["Reptile with a broad snout", "Alligator"],
+  ["It orbits a planet", "Satellite"],
+  ["Worn in wet weather", "Raincoat"],
+  ["Bound pages to write in", "Notebook"],
 ];
 
 async function seedEntries(difficulty = 3) {
