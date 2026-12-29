@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 import { waitForListing } from "./helpers";
 import { ADMIN_STORAGE_STATE } from "./global-setup";
-import { E2E_LANGUAGE_CODE } from "./constants";
+import { E2E_LANGUAGE_CODE, E2E_LANGUAGE_NAME } from "./constants";
 
 test.use({ storageState: ADMIN_STORAGE_STATE });
 
@@ -33,6 +33,11 @@ async function seedStampedEntries(page: Page, stamp: string, count: number) {
   }));
 
   await page.goto(IMPORT);
+  // The picker names its language only once the page has hydrated. Text typed
+  // before that is mixed up with the sample the box starts with.
+  await expect(
+    page.getByRole("combobox", { name: "Working language" }),
+  ).toHaveText(`${E2E_LANGUAGE_NAME} (${E2E_LANGUAGE_CODE})`);
   await page.locator("textarea").fill(JSON.stringify(rows));
   await page.getByRole("button", { name: "Import" }).click();
   await expect(
