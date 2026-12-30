@@ -10,7 +10,7 @@
 # Override with POSTGRES_PORT (keep it in sync with DATABASE_URL in .env).
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: open-crosswords-postgres
     environment:
       POSTGRES_USER: user
@@ -20,7 +20,7 @@ services:
       # Bound to localhost only — never expose Postgres beyond the host.
       - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:
-      - open-crosswords-pgdata:/var/lib/postgresql/data
+      - open-crosswords-pg19data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U user -d open_crosswords"]
       interval: 5s
@@ -28,4 +28,4 @@ services:
       retries: 10
 
 volumes:
-  open-crosswords-pgdata:
+  open-crosswords-pg19data:

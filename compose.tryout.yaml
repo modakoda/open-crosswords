@@ -30,14 +30,14 @@
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
       POSTGRES_DB: open_crosswords
     volumes:
-      - open-crosswords-tryout-pgdata:/var/lib/postgresql/data
+      - open-crosswords-tryout-pg19data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U user -d open_crosswords"]
       interval: 5s
@@ -69,4 +69,4 @@ services:
         condition: service_healthy
 
 volumes:
-  open-crosswords-tryout-pgdata:
+  open-crosswords-tryout-pg19data:
