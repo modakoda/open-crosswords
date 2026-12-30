@@ -36,6 +36,13 @@
       "when": 1788904922918,
       "tag": "0004_same_magma",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798592425804,
+      "tag": "0005_drop_account_issuer",
+      "breakpoints": true
     }
   ]
 }

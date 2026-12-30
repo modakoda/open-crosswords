@@ -56,11 +56,6 @@ export const account = pgTable(
   "account",
   {
     id: text("id").primaryKey(),
-    // Required by better-auth >=1.7 (identifies the auth provider instance,
-    // e.g. "credential" for email+password) — added when the installed
-    // version's schema contract moved ahead of this file; keep in sync with
-    // `npx auth@latest generate` if better-auth is upgraded again.
-    issuer: text("issuer").notNull(),
     accountId: text("account_id").notNull(),
     providerId: text("provider_id").notNull(),
     userId: text("user_id")
@@ -77,7 +72,7 @@ export const account = pgTable(
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
   },
   (t) => [
-    uniqueIndex("account_issuer_account_id_uidx").on(t.issuer, t.accountId),
+    uniqueIndex("account_provider_id_account_id_uidx").on(t.providerId, t.accountId),
     index("account_user_id_idx").on(t.userId),
   ],
 );
