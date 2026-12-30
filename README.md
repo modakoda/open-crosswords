@@ -55,7 +55,7 @@ localhost). For actual development, use the setup below instead.
 
 Requires Node.js 20.9+ (what Next.js 16 needs) and a Postgres database (local
 Docker or [Neon](https://neon.tech)). CI and [`.mise.toml`](./.mise.toml) both
-use Node 24 — run `mise install` (or `mise trust` on first use) if you have
+use Node 26 — run `mise install` (or `mise trust` on first use) if you have
 [mise](https://mise.jdx.dev) installed.
 
 ```bash
